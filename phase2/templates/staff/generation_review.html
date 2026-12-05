@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Review generated questions · Ilm{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container page-head-row">
+    <div>
+      <p class="eyebrow">Staff tools · Review</p>
+      <h1>Review before publishing</h1>
+      <p class="page-lede">
+        From <strong>{{ draft.source_name }}</strong> for
+        <a class="text-link" href="{{ draft.course.get_absolute_url }}">{{ draft.course.title }}</a>.
+        Nothing is live until you press publish.
+      </p>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'course_generate' draft.course.slug %}">Upload another file</a>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+
+    <div class="stats-grid review-stats">
+      <div class="stat-card">
+        <span class="stat-value">{{ quiz_questions|length }}</span>
+        <span class="stat-label">quiz questions (need {{ min_quiz }})</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ final_questions|length }}</span>
+        <span class="stat-label">final exam questions (need {{ min_final }})</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ draft.coverage.covered }}<small>/{{ draft.coverage.total }}</small></span>
+        <span class="stat-label">sections covered</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ draft.sections|length }}</span>
+        <span class="stat-label">sections in the file</span>
+      </div>
+    </div>
+
+    {% if not can_publish %}
+      <div class="form-errors" role="alert">
+        <p>This set is below the minimum. Regenerate it or upload the file again before publishing.</p>
+      </div>
+    {% endif %}
+
+    <div class="panel">
+      <h2>Coverage report</h2>
+      <p class="panel-lede">
+        A section counts as covered when at least one question came from it.
+        Uncovered rows are marked in amber.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table coverage-table">
+          <thead>
+            <tr>
+              <th scope="col">Section</th>
+              <th scope="col">Title</th>
+              <th scope="col">Quiz</th>
+              <th scope="col">Final exam</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in draft.coverage.rows %}
+              <tr{% if not row.quiz and not row.final %} class="is-uncovered"{% endif %}>
+                <td data-label="Section">{{ row.id }}</td>
+                <td data-label="Title" class="cell-course">{{ row.title }}</td>
+                <td data-label="Quiz">{{ row.quiz }}</td>
+                <td data-label="Final exam">{{ row.final }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Quick quiz · {{ quiz_questions|length }} questions</h2>
+      {% for item in quiz_questions %}
+        {% include "staff/_question_preview.html" with item=item counter=forloop.counter %}
+      {% empty %}
+        <p class="empty-note">No quiz questions were generated.</p>
+      {% endfor %}
+    </div>
+
+    <div class="panel">
+      <h2>Final exam · {{ final_questions|length }} questions</h2>
+      <details class="exam-details">
+        <summary class="btn btn-ghost">Show the final exam questions</summary>
+        {% for item in final_questions %}
+          {% include "staff/_question_preview.html" with item=item counter=forloop.counter %}
+        {% empty %}
+          <p class="empty-note">No final exam questions were generated.</p>
+        {% endfor %}
+      </details>
+    </div>
+
+    <div class="panel publish-panel">
+      <h2>Publish</h2>
+      <p class="panel-lede">
+        Publishing replaces the existing questions of the selected kind for this course.
+        Learner attempts already saved are kept.
+      </p>
+      <form method="post" action="{% url 'generation_publish' draft.pk %}">
+        {% csrf_token %}
+        <label class="form-check">
+          <input type="checkbox" name="publish_quiz" checked>
+          <span>Replace the quick quiz with these {{ quiz_questions|length }} questions</span>
+        </label>
+        <label class="form-check">
+          <input type="checkbox" name="publish_final_exam" checked>
+          <span>Replace the final exam with these {{ final_questions|length }} questions</span>
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit"{% if not can_publish %} disabled{% endif %}>Publish to course</button>
+          <a class="btn btn-ghost" href="{{ draft.course.get_absolute_url }}">Back to course</a>
+        </div>
+      </form>
+
+      <div class="review-secondary-actions">
+        <form method="post" action="{% url 'generation_regenerate' draft.pk %}">
+          {% csrf_token %}
+          <button class="btn btn-ghost" type="submit">Generate again from the same file</button>
+        </form>
+        <form method="post" action="{% url 'generation_discard' draft.pk %}">
+          {% csrf_token %}
+          <button class="btn btn-danger" type="submit">Discard this set</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

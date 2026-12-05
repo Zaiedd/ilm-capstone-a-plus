@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Course catalog · Ilm{% endblock %}
+{% block description %}Browse every free Ilm course in programming, mathematics, languages, data, design and web development.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Course catalog</p>
+    <h1>Find your next small win</h1>
+    <p class="page-lede">
+      Six free courses, built to be finished. Search by title, subject or instructor,
+      then filter by subject and level.
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <form class="filter-bar" method="get" action="{% url 'course_list' %}" role="search">
+      <div class="filter-search">
+        <label class="sr-only" for="catalog-q">Search courses</label>
+        <input id="catalog-q" type="search" name="q" value="{{ query }}" placeholder="Search courses or instructors">
+      </div>
+
+      <div class="filter-field">
+        <label for="catalog-category">Subject</label>
+        <select id="catalog-category" name="category">
+          <option value="">All subjects</option>
+          {% for value, label in categories %}
+            <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="catalog-level">Level</label>
+        <select id="catalog-level" name="level">
+          <option value="">All levels</option>
+          {% for value, label in levels %}
+            <option value="{{ value }}" {% if level == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="catalog-sort">Sort by</label>
+        <select id="catalog-sort" name="sort" data-autosubmit>
+          <option value="featured" {% if sort == "featured" %}selected{% endif %}>Featured</option>
+          <option value="newest" {% if sort == "newest" %}selected{% endif %}>Newest</option>
+          <option value="rating" {% if sort == "rating" %}selected{% endif %}>Highest rated</option>
+          <option value="popular" {% if sort == "popular" %}selected{% endif %}>Most learners</option>
+          <option value="title" {% if sort == "title" %}selected{% endif %}>A to Z</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Apply filters</button>
+      {% if has_filters %}
+        <a class="btn btn-ghost" href="{% url 'course_list' %}">Clear</a>
+      {% endif %}
+    </form>
+
+    <div class="results-head">
+      <h2 class="results-count">
+        {{ result_count }} course{{ result_count|pluralize }}
+        {% if query %}for “{{ query }}”{% endif %}
+      </h2>
+      {% if category or level %}
+        <p class="results-note">
+          {% if category %}Subject: {{ category|capfirst }}{% endif %}
+          {% if category and level %} · {% endif %}
+          {% if level %}Level: {{ level|capfirst }}{% endif %}
+        </p>
+      {% endif %}
+    </div>
+
+    {% if courses %}
+      <div class="card-grid">
+        {% for course in courses %}
+          {% include "catalog/_course_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>No courses match those filters</h2>
+        <p>Try a shorter search, a different subject, or clear everything and start again.</p>
+        <a class="btn btn-primary" href="{% url 'course_list' %}">Clear filters</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

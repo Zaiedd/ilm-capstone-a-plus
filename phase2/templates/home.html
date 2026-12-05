@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ilm — free learning for every mind{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Free · No ads · SDG 4</p>
+      <h1>Learn something useful, <em>at your own pace.</em></h1>
+      <p class="hero-lede">
+        Short, clear courses in programming, maths, English and design. Every lesson
+        is free, every quiz gives real feedback, and your progress is saved as you go.
+      </p>
+
+      <form class="hero-search" action="{% url 'course_list' %}" method="get" role="search">
+        <label class="sr-only" for="hero-q">Search courses</label>
+        <input id="hero-q" type="search" name="q" placeholder="What do you want to learn?" value="{{ request.GET.q }}">
+        <button class="btn btn-amber" type="submit">Search</button>
+      </form>
+
+      <div class="hero-stats">
+        <div><strong>{{ course_total }}</strong><span>courses</span></div>
+        <div><strong>{{ lesson_total }}</strong><span>lessons</span></div>
+        <div><strong>100%</strong><span>free</span></div>
+      </div>
+    </div>
+
+    <div class="hero-panel" aria-hidden="true">
+      <div class="panel-head"><span></span><span></span><span></span></div>
+      <div class="panel-body">
+        <p class="panel-label">YOUR WEEK</p>
+        <div class="panel-row">
+          <span class="panel-ring">68%</span>
+          <div class="panel-lines">
+            <i style="width: 68%"></i>
+            <i style="width: 44%"></i>
+            <i style="width: 82%"></i>
+          </div>
+        </div>
+        <div class="panel-lesson">
+          <span class="panel-check">✓</span>
+          <div><strong>Loops that do the work</strong><small>Python · lesson 5</small></div>
+        </div>
+        <div class="panel-lesson">
+          <span class="panel-check is-open">6</span>
+          <div><strong>Functions: reusable magic</strong><small>Next up · 15 min</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Featured this week</p>
+        <h2>Start with something small</h2>
+      </div>
+      <a class="text-link" href="{% url 'course_list' %}">Browse all courses</a>
+    </div>
+    <div class="card-grid">
+      {% for course in featured %}
+        {% include "catalog/_course_card.html" %}
+      {% empty %}
+        <p class="empty-note">No courses yet. Staff can add the first one from the admin.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-paper">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">How Ilm works</p>
+        <h2>Three steps, no pressure</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num">01</span>
+        <h3>Choose a course</h3>
+        <p>Six short courses, from your very first line of code to clearer work emails.</p>
+      </li>
+      <li class="step">
+        <span class="step-num">02</span>
+        <h3>Finish one lesson</h3>
+        <p>Lessons take ten to twenty minutes. Tick each one and watch your progress move.</p>
+      </li>
+      <li class="step">
+        <span class="step-num">03</span>
+        <h3>Check what stuck</h3>
+        <p>Three questions per course, instant feedback, and your best score saved.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container sdg-band">
+    <div>
+      <p class="eyebrow">Why free matters</p>
+      <h2>Quality education should not depend on a credit card.</h2>
+      <p>
+        Ilm is built around UN Sustainable Development Goal 4: inclusive, equitable
+        education for everyone. No paywalls, no ads, no tracking. Just lessons you
+        can finish today.
+      </p>
+    </div>
+    <ul class="sdg-points">
+      <li><strong>Free forever.</strong> No trial, no locked lessons.</li>
+      <li><strong>Small by design.</strong> One clear idea per lesson.</li>
+      <li><strong>Honest progress.</strong> Your work, saved on your account.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

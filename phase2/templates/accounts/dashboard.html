@@ -1,0 +1,135 @@
+﻿{% extends "base.html" %}
+
+{% block title %}My learning آ· Ilm{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container page-head-row">
+    <div>
+      <p class="eyebrow">My learning</p>
+      <h1>Welcome back, {{ user.first_name|default:user.get_username }}</h1>
+      <p class="page-lede">Your courses, lesson ticks and best quiz scores, all in one place.</p>
+    </div>
+    {% if user.is_staff or user.profile.role == "staff" %}
+      <a class="btn btn-ghost" href="{% url 'course_create' %}">Manage courses</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value">{{ course_count }}</span>
+        <span class="stat-label">course{{ course_count|pluralize }} joined</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ completed_lessons }}<small>/{{ total_lessons }}</small></span>
+        <span class="stat-label">lessons finished</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ quiz_count }}</span>
+        <span class="stat-label">quiz{{ quiz_count|pluralize }} attempted</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ average_score }}%</span>
+        <span class="stat-label">average best score</span>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="panel overview-panel">
+        <div class="overview-ring" style="background: conic-gradient(var(--teal) calc({{ overall }} * 1%), var(--line) 0);" role="img" aria-label="Overall progress {{ overall }} percent">
+          <span>{{ overall }}%</span>
+        </div>
+        <div class="overview-copy">
+          <h2>Overall progress</h2>
+          <p>
+            {% if total_lessons %}
+              You have finished {{ completed_lessons }} of {{ total_lessons }} lessons across your courses.
+            {% else %}
+              Join a course to start tracking progress here.
+            {% endif %}
+          </p>
+          <p class="overview-goal">Weekly goal: <strong>{{ weekly_goal }} lesson{{ weekly_goal|pluralize }}</strong></p>
+        </div>
+      </div>
+
+      <div class="panel next-panel">
+        <h2>Keep going</h2>
+        {% if rows %}
+          {% with first=rows.0 %}
+            <p class="next-course">{{ first.course.title }}</p>
+            <div class="progress" role="progressbar" aria-valuenow="{{ first.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ first.course.title }} progress">
+              <span style="width: {{ first.percent }}%"></span>
+            </div>
+            <a class="btn btn-primary" href="{{ first.course.get_absolute_url }}#lessons">Continue course</a>
+          {% endwith %}
+        {% else %}
+          <p>Pick a course and finish one lesson today. Ten minutes is enough to start.</p>
+          <a class="btn btn-primary" href="{% url 'course_list' %}">Browse courses</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <h2 class="section-subtitle">Your courses</h2>
+    {% if rows %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Course</th>
+              <th scope="col">Lessons</th>
+              <th scope="col">Progress</th>
+              <th scope="col">Best quiz</th>
+              <th scope="col">Best final</th>
+              <th scope="col"><span class="sr-only">Open</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td class="cell-course">
+                  <a class="table-course" href="{{ row.course.get_absolute_url }}">{{ row.course.title }}</a>
+                  <span class="table-sub">{{ row.course.get_category_display }} آ· {{ row.course.get_level_display }}</span>
+                </td>
+                <td data-label="Lessons">{{ row.completed }}/{{ row.total }}</td>
+                <td data-label="Progress">
+                  <div class="table-progress">
+                    <div class="progress" role="progressbar" aria-valuenow="{{ row.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ row.course.title }} progress">
+                      <span style="width: {{ row.percent }}%"></span>
+                    </div>
+                    <span>{{ row.percent }}%</span>
+                  </div>
+                </td>
+                <td data-label="Best quiz">
+                  {% if row.best %}
+                    <strong>{{ row.best.score }}/{{ row.best.total }}</strong>
+                  {% else %}
+                    <span class="muted">Not yet</span>
+                  {% endif %}
+                </td>
+                <td data-label="Best final">
+                  {% if row.best_final %}
+                    <strong>{{ row.best_final.score }}/{{ row.best_final.total }}</strong>
+                  {% else %}
+                    <span class="muted">Not yet</span>
+                  {% endif %}
+                </td>
+                <td class="cell-open"><a class="text-link" href="{{ row.course.get_absolute_url }}#lessons">Open</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>You have not joined a course yet</h2>
+        <p>Browse the catalog, open a course, and press â€œEnroll now â€” freeâ€‌. It takes one click.</p>
+        <a class="btn btn-primary" href="{% url 'course_list' %}">Browse the catalog</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

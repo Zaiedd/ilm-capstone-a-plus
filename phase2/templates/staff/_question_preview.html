@@ -1,0 +1,16 @@
+<article class="review-question">
+  <p class="review-meta">
+    <span class="q-num">Question {{ counter }}</span>
+    {% if item.section %}
+      <span class="section-chip">{{ item.section }}{% if item.section_title %} · {{ item.section_title }}{% endif %}</span>
+    {% endif %}
+  </p>
+  <p class="review-prompt">{{ item.text }}</p>
+  <ol class="review-options" type="A">
+    {% for choice in item.choices %}
+      <li{% if choice.is_correct %} class="is-correct"{% endif %}>
+        {{ choice.text }}{% if choice.is_correct %}<span class="sr-only"> (correct answer)</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</article>

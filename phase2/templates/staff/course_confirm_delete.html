@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Delete {{ course.title }} · Ilm{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <div class="panel danger-panel">
+      <p class="eyebrow">Staff tools</p>
+      <h1>Delete this course?</h1>
+      <p>
+        <strong>“{{ course.title }}”</strong> and all of its lessons, quiz questions
+        and learner progress will be removed. This cannot be undone.
+      </p>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+          <button class="btn btn-danger" type="submit">Yes, delete the course</button>
+          <a class="btn btn-ghost" href="{{ course.get_absolute_url }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

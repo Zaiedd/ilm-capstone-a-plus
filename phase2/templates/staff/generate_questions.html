@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Generate questions · {{ course.title }} · Ilm{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Staff tools</p>
+    <h1>Generate questions from a course file</h1>
+    <p class="page-lede">
+      Upload the course material and Ilm drafts a quick quiz (at least {{ min_quiz }} questions)
+      and a final exam (at least {{ min_final }}). You review everything before it goes live.
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container narrow">
+    <div class="panel staff-form">
+      <p class="generate-course">
+        Course:
+        <a class="text-link" href="{{ course.get_absolute_url }}">{{ course.title }}</a>
+      </p>
+
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="form-field">
+          <label for="id_file">Course file<span class="req" aria-hidden="true">*</span></label>
+          <input class="field-input" type="file" id="id_file" name="file" accept=".pdf,.docx,.txt,.md" required>
+          <p class="help-text">PDF, DOCX, TXT or MD, up to 10 MB.</p>
+        </div>
+
+        <ul class="generate-notes">
+          <li>The text is split into sections and every section is sent to the model, so the questions cover the whole file.</li>
+          <li>You will see a section-by-section coverage report before publishing.</li>
+          <li>Generation can take up to a minute on a long document.</li>
+        </ul>
+
+        {% if not ai_ready %}
+          <div class="form-errors" role="alert">
+            <p>No AI API key is configured yet. Add the key for the selected provider (GEMINI_API_KEY or NVIDIA_API_KEY) to the environment or the .env file, then reload this page.</p>
+          </div>
+        {% endif %}
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit"{% if not ai_ready %} disabled{% endif %}>Generate questions</button>
+          <a class="btn btn-ghost" href="{{ course.get_absolute_url }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A5E58"/>
+      <stop offset="1" stop-color="#0D7C74"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g opacity=".14" stroke="#FBF7F0" stroke-width="1.5">
+    <path d="M80 360h640M80 300h640M80 240h640M80 180h640M80 120h640"/>
+  </g>
+  <g fill="#F0A93B">
+    <rect x="150" y="272" width="58" height="88" rx="10"/>
+    <rect x="236" y="222" width="58" height="138" rx="10"/>
+    <rect x="322" y="182" width="58" height="178" rx="10"/>
+  </g>
+  <g fill="#FBF7F0" opacity=".85">
+    <rect x="408" y="242" width="58" height="118" rx="10"/>
+    <rect x="494" y="152" width="58" height="208" rx="10"/>
+    <rect x="580" y="202" width="58" height="158" rx="10"/>
+  </g>
+  <polyline points="179,250 265,196 351,158 437,212 523,126 609,170" fill="none" stroke="#FBF7F0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#FBF7F0">
+    <circle cx="179" cy="250" r="10"/><circle cx="265" cy="196" r="10"/><circle cx="351" cy="158" r="10"/>
+    <circle cx="437" cy="212" r="10"/><circle cx="523" cy="126" r="10"/><circle cx="609" cy="170" r="10"/>
+  </g>
+</svg>

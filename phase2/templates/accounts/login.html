@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in · Ilm{% endblock %}
+
+{% block content %}
+<section class="auth">
+  <div class="container auth-grid">
+    <div class="auth-aside">
+      <p class="eyebrow eyebrow-light">Welcome back</p>
+      <h1>Pick up where you left off.</h1>
+      <p>Your lessons, your quiz scores, your progress. Sign in and keep going.</p>
+      <ul class="auth-points">
+        <li>Progress stored on your account, not in the browser.</li>
+        <li>Staff accounts can manage courses from the same sign-in.</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <h2>Sign in</h2>
+      <p class="auth-lede">New to Ilm? <a href="{% url 'signup' %}">Create a free account</a>.</p>
+
+      <form class="auth-form" method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="form-errors" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% elif form.errors %}
+          <div class="form-errors" role="alert">
+            <p>Please fix the highlighted fields and try again.</p>
+          </div>
+        {% endif %}
+
+        {% for field in form %}
+          <div class="form-field{% if field.errors %} has-error{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}<span class="req" aria-hidden="true">*</span></label>
+            {{ field }}
+            {% for error in field.errors %}<p class="error-text">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+
+      <div class="demo-box">
+        <h3>Demo accounts</h3>
+        <p><strong>Learner:</strong> nour@example.com · Learn1234</p>
+        <p><strong>Staff:</strong> staff@ilm.test · Staff1234</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

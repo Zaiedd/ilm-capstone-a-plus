@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found · Ilm{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container not-found">
+    <p class="nf-code">404</p>
+    <h1>This page took a different course.</h1>
+    <p>The link may be old, or the course may have been moved. Nothing is lost — your progress is safe.</p>
+    <div class="form-actions">
+      <a class="btn btn-primary" href="{% url 'home' %}">Back to home</a>
+      <a class="btn btn-ghost" href="{% url 'course_list' %}">Browse courses</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

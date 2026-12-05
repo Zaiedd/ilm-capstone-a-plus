@@ -1,0 +1,24 @@
+{% load static %}
+<article class="course-card">
+  <a class="card-cover" href="{{ course.get_absolute_url }}">
+    <img src="{% static course.cover %}" alt="{{ course.title }} cover" width="640" height="360" loading="lazy">
+    <span class="card-level">{{ course.get_level_display }}</span>
+  </a>
+  <div class="card-body">
+    <p class="card-cat">{{ course.get_category_display }}</p>
+    <h3 class="card-title"><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></h3>
+    <p class="card-blurb">{{ course.subtitle }}</p>
+    <ul class="card-meta">
+      <li>★ {{ course.rating }}</li>
+      <li>{{ course.lesson_count }} lessons</li>
+      <li>{{ course.hours }}h</li>
+    </ul>
+    <div class="card-foot">
+      <span class="avatar" aria-hidden="true">{{ course.instructor|slice:":1" }}</span>
+      <span>{{ course.instructor }}</span>
+      {% if course.enrollment_count is not None %}
+        <span class="card-enrolled">{{ course.enrollment_count }} learning</span>
+      {% endif %}
+    </div>
+  </div>
+</article>

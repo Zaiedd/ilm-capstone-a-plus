@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Create your free account · Ilm{% endblock %}
+
+{% block content %}
+<section class="auth">
+  <div class="container auth-grid">
+    <div class="auth-aside">
+      <p class="eyebrow eyebrow-light">Join Ilm</p>
+      <h1>Free learning, saved properly.</h1>
+      <p>An account keeps your lesson ticks, quiz scores and progress on the server, so you can sign in from any device.</p>
+      <ul class="auth-points">
+        <li>All six courses, every lesson, no paywall.</li>
+        <li>Your best quiz score saved automatically.</li>
+        <li>No ads and no tracking pixels.</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <h2>Create your account</h2>
+      <p class="auth-lede">It takes less than a minute. Already have an account? <a href="{% url 'login' %}">Sign in</a>.</p>
+
+      <form class="auth-form" method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="form-errors" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% elif form.errors %}
+          <div class="form-errors" role="alert">
+            <p>Please fix the highlighted fields and try again.</p>
+          </div>
+        {% endif %}
+
+        {% for field in form %}
+          <div class="form-field{% if field.errors %} has-error{% endif %}{% if field.name == 'terms' %} form-check{% endif %}">
+            <label for="{{ field.id_for_label }}">
+              {% if field.name != "terms" %}
+                {{ field.label }}{% if field.field.required %}<span class="req" aria-hidden="true">*</span>{% endif %}
+              {% else %}
+                {{ field }} <span>{{ field.label }}</span>
+              {% endif %}
+            </label>
+            {% if field.name != "terms" %}
+              {{ field }}
+            {% endif %}
+            {% if field.help_text %}<p class="help-text">{{ field.help_text }}</p>{% endif %}
+            {% for error in field.errors %}
+              <p class="error-text" id="{{ field.id_for_label }}-error">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
+        <button class="btn btn-primary btn-block" type="submit">Create my free account</button>
+      </form>
+
+      <p class="auth-small">By creating an account you agree to keep this demo polite. All course content is fictional test data.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
